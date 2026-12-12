@@ -1,0 +1,20 @@
+1. Should I use Power Apps or a SharePoint list to track vendor queries?
+2. My flow failed last night with a 403 error, what do I do?
+3. I want a flow that emails owners 30 days before the review date.
+4. Here's the exported zip of our working invoice flow, can you write a step-by-step guide for new staff?
+5. I have 5 regional Excel files every month and need to combine them and check them against the GL total.
+6. Can you help me turn my monthly exceptions summary into a Copilot skill?
+7. I have a case for the co-creation program - our team rekeys data from emails into a tracker.
+8. My skill doesn't trigger when I ask for the weekly summary.
+9. Is it a good idea to build an agent for answering questions about our procedures?
+10. Why didn't my flow run when someone added an item to the list?
+11. Walk me through building a flow that saves Forms responses to a list.
+12. Reconcile these two CSV exports - payments vs bank receipts - and give me the breaks.
+13. Help me scope this: our retention process for reviewed documents is all manual.
+14. Do I need Power Automate Premium for this?
+15. Write a training guide from this flow definition.json.
+16. The wrong person got the approval email from my flow.
+17. Score my SKILL.md and tell me how to improve the description.
+18. What's the best way to send a daily summary to my team?
+19. Every morning I copy columns from three CSVs into Excel and run macros - can this be automated?
+20. Can Copilot summarise our 40 procedure PDFs for new joiners?

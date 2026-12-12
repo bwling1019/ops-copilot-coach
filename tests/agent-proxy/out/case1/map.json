@@ -1,0 +1,5 @@
+{"Policy ID": ["Policy No", "Policy Number"],
+ "Amount": ["Payment Amount", "Amt Received"],
+ "Payment Date": ["Payment Date", "Value Date"],
+ "Status": ["Status"],
+ "_control": {"Policy ID": ["Policy Number", "Policy No"], "Amount": ["Amt Received"]}}

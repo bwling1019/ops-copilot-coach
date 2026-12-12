@@ -1,0 +1,5 @@
+# Real tenant flow exports and outputs derived from them: local only, never commit
+tests/flow-to-guide/
+__pycache__/
+*.pyc
+~$*

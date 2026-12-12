@@ -1,0 +1,10 @@
+Combined 37 rows from 1 file/sheet(s). Output: tests\agent-proxy\out\case1\consolidated_reconciliation.xlsx
+ASSUMED (fallback header used): 0
+MISSING (no header found): 0
+Totals differ by -2,163.33. 33 keys matched, 7 break(s) to review.
+| Source | Rows | Amount | Keys matched | Amount differs | Only in this file |
+|---|---|---|---|---|---|
+| payments_export.csv | 37 | 37,643.00 | 33 | 2 | 2 |
+| All sources combined | 37 | 37,643.00 | 33 | 2 | 2 |
+| Control: bank_receipts_export.csv | 38 | 39,806.33 |  |  | 3 |
+| Combined minus control |  | -2,163.33 |  |  |  |

@@ -1,0 +1,7 @@
+- payments_export.csv: header on row 2, about 37 data rows, 6 columns
+  headers: Policy No | Customer Name | Payment Amount | Payment Date | Status | Channel
+  possible personal-data columns (check before sharing): Customer Name
+- bank_receipts_export.csv: header on row 1, about 38 data rows, 4 columns
+  headers: Bank Ref | Policy Number | Amt Received | Value Date
+- policy_movements_export.csv: header on row 1, about 40 data rows, 5 columns
+  headers: Policy No | Movement | Effective Date | Premium | Status
