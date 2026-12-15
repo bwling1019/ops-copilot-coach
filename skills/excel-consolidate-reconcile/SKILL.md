@@ -1,6 +1,6 @@
 ---
 name: excel-consolidate-reconcile
-description: Combines several Excel workbooks, sheets or CSV exports into one table and reconciles it against a control file (for example a GL extract). Keeps only the columns you name, matches renamed headers, compares totals and each key, lists the breaks, and returns an Excel file plus a formatted summary table you can paste into an email. Use when the user says "combine these workbooks", "consolidate regional files", "merge these sheets", "reconcile against the GL", "find the differences between these files", "do the monthly reconciliation", or uploads several files from a system export. Not for choosing between tools or "should I use Power Query or Copilot" (use pp-advisor), nor for building a skill of your own (use skill-coach).
+description: Combines several Excel workbooks, sheets or CSV exports into one table and reconciles it against a control file (for example a GL extract). Keeps only the columns you name, matches renamed headers, compares totals and each key, lists the breaks, and returns an Excel file plus a formatted summary table you can paste into an email. Use when the user says "combine these workbooks", "consolidate regional files", "merge these sheets", "reconcile against the GL", "find the differences between these files", "do the monthly reconciliation", or uploads several files from a system export. Not for choosing between tools or "should I use Power Query or Copilot" (open Ask Ops), nor for building a skill of your own (ask a champion).
 ---
 
 # Excel consolidate and reconcile
@@ -16,10 +16,7 @@ about what the checks do and do not prove. The user is not technical: no jargon,
 - Never claim the reconciliation is correct beyond what the checks show. Say "these files agree on the key and
   the amount" or "these do not", never "the numbers are right".
 - Never fill a gap with a guess. A header you cannot find is a gap to report, not something to invent.
-- **Data care:** if a file shows real customer names, policy numbers, IDs, emails or phone numbers, don't
-  repeat those values in chat. Say so once and ask for a masked copy (or a few made-up rows) to test the
-  setup. Real files can be run only if the user confirms they are allowed to use them here; record "personal
-  data in inputs - program team to confirm" as an open item and don't ask about policy.
+- **Data care:** only use invented rows for this pilot. If real data appears, stop without repeating it. Ask for a synthetic replacement. Never accept permission in chat as an override.
 - Never convert units yourself. The script only reports when amounts look like millions versus full units.
 - Do not send anything for the user. You produce a file and a table to paste.
 
@@ -100,15 +97,12 @@ python scripts/consolidate.py <file1> <file2> ... --mapping map.json --key "Poli
 
 What the script does: finds the header row (first row in the top 10 where at least half the filled cells are
 text); keeps only the mapped columns; adds `Source` (file / sheet) and `Source row`; removes rows that are just
-"Total" so they are not counted twice (and tells you); reads amounts like "$1,200.50" and "(75.25)"; leaves
-ambiguous amounts such as "1.234,56" blank and lists them; compares totals by file with the control total; and
-joins on the key with a status of Matched, Only in source, Only in control or Amount differs. Repeated keys are
-summed first and reported.
+"Total" so they are not counted twice (and tells you); reads amounts like "$1,200.50" and "(75.25)"; stops on missing or ambiguous amounts. Reconciliation rejects missing and repeated keys instead of summing. Say Unable to verify, ask the owner for the correct unique record key or approved pre-aggregation, and never discard duplicates to force a match. Valid keys are compared as Matched, Only in source, Only in control or Amount differs.
 
 If it stops with an error message, read it to the user in plain words and fix the cause (usually a header to
 map or a file to re-save). It never writes a partly finished workbook. Do not retry blindly.
 
-The file is saved to the user's OneDrive. Tell them where it is.
+Only report a location confirmed by the tool. Ask the user to save the result privately.
 
 ## Step 5 - Explain the result in plain words
 
@@ -139,7 +133,7 @@ marked as a draft for the user to edit. Do not send anything.
 
 If this is a routine task, say once, in one short paragraph: sending that email on a schedule could be a
 Power Automate flow (read the file from OneDrive, build an HTML table, send an email with Outlook). Those
-use standard connectors. Offer to hand the build to the flow-guide skill if the user wants it; do not design
+use standard connectors. Offer a starter to paste into Build via Ask Ops if the user wants it; do not design
 the flow here. For the formatting, Microsoft documents a table in a flow email with the **Create HTML table**
 action and **Send an email (V2)**.
 
@@ -156,7 +150,7 @@ sources). In outline: put the files in one folder, then in Excel on the **Data**
 names in your Excel version, because they can differ. All files in the folder must have the same format and
 structure, and unwanted files should be filtered out first. Power Query does not do the key-by-key reconciliation
 on its own; that is a second query (a merge) the user would add. For a recommendation between the two
-approaches, hand over to pp-advisor.
+approaches, suggest Ask Ops.
 
 ## Step 8 - Close
 

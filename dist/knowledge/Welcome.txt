@@ -1,0 +1,15 @@
+Operations Co-creation Program | Welcome
+
+Already had training but stuck on a real task? Start with Ask Ops in Microsoft 365 Copilot. Describe what you do today and what you want to change. You can ask a quick question without starting a project.
+
+Try asking
+• What can I bring to a clinic?
+• What is the difference between a list and a flow?
+• I check for late reviews every Friday. Can you help me simplify that?
+• I used the coach last week. How do I continue?
+
+Bring one repeated task, a made-up example and what a good result should look like. No coding, app building, licence checks or skill uploads required. You do the clicking. The coach explains and helps you check the result.
+
+Ask Ops may offer one link. Open it and paste the short starter it gives you. Build helps with trackers and flows. Excel helps prepare and compare files. Insights explains reporting figures. Availability varies. You can reopen a favourite directly. Save a few lines about your last successful step and paste them next time.
+
+Keep real names, IDs, screenshots with private data and actual exports out of the pilot. Never post private details in Teams. If a link fails, tell the organiser which coach and what happened. Use the pinned program post for local contacts.

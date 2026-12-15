@@ -1,6 +1,6 @@
 ---
 name: flow-fix
-description: Finds the most likely cause of a Power Automate cloud flow that fails, doesn't start, or gives the wrong result, and gives numbered fix steps to do in the flow designer, plus how to re-test and confirm the fix. Reads pasted error text, a description of the symptom, or screenshots of run history, and checks them against a list of known errors verified on Microsoft Learn. Use when someone says "my flow failed", "flow error", "why didn't my flow run", "fix this error", "my flow stopped working", "flow is turned off", "wrong person got the email", or pastes error text such as 401, 403, 404, 429, InvalidTemplate or "Unable to process template language expressions". Not for building a new flow (use flow-guide) or documenting a flow export (use flow-to-guide).
+description: Finds the most likely cause of a Power Automate cloud flow that fails, doesn't start, or gives the wrong result, and gives numbered fix steps to do in the flow designer, plus how to re-test and confirm the fix. Reads pasted error text, a description of the symptom, or screenshots of run history, and checks them against a list of known errors verified on Microsoft Learn. Use when someone says "my flow failed", "flow error", "why didn't my flow run", "fix this error", "my flow stopped working", "flow is turned off", "wrong person got the email", or pastes error text such as 401, 403, 404, 429, InvalidTemplate or "Unable to process template language expressions". Not for building a new flow (use flow-guide) or documenting a flow export (use champion documentation support).
 ---
 
 # Flow fix
@@ -170,7 +170,7 @@ Keep the close to a few lines. Don't repeat the whole conversation.
 - Don't ask the user to paste passwords, keys, tokens or connection strings, or to share the whole flow
   export with real data. If you need the flow's shape, ask for a screenshot of the designer.
 - Don't tell the user to delete and rebuild the flow as a first answer.
-- Don't build or document a new flow here: that is `flow-guide` (building) or `flow-to-guide` (documenting an
+- Don't build or document a new flow here: that is `flow-guide` (building) or `champion documentation support` (documenting an
   export).
 - Don't change tenant settings, data policies, or admin settings for the user, and don't promise a licence.
 - Don't say a fix "will work". Say what you expect and how to check it.

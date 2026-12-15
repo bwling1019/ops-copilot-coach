@@ -1,20 +1,15 @@
-# Ops Power Platform Coach
+# Operations Co-creation Program
 
-Copilot Chat / Agent Builder skills for an operations team co-creation program: business users frame work
-problems, pick the simplest Microsoft 365 tool, and build flows, skills and agents themselves.
-Standard licences only (M365 E5 + Copilot); no custom code, no core-system integration.
+Help operations colleagues who have already had training complete a real task, recover when it goes wrong and repeat it weeks later. Start in Teams with **Ask Ops**. Nobody needs to learn agent names, configure a tenant or write a skill to participate.
 
-| Path | What |
+| If you are… | Start here |
 |---|---|
-| `dist/skills/*.zip` | The 7 skills, ready to upload (Agent Builder → Agents & Skills → Add) |
-| `dist/agent/AGENT-INSTRUCTIONS.md` | Paste into the agent's Instructions |
-| `dist/agent/SETUP.md` | Setup steps, knowledge design, licence notes |
-| `skills/` | Skill sources (`AUTHORING-BRIEF.md` = rules every skill follows) |
-| `shared/draw_process.py` | Swimlane picture + editable PowerPoint; copied into skills by `pack_skills.py` |
-| `tests/agent-proxy/` | Proxy tests (Haiku as Copilot stand-in): cases, routing, A/B grading, `RESULTS.md` |
-| `PROGRAM-OUTLINE.md`, `SKILL-SET-BUILD-PLAN.md`, `CAT-SKILLS-EVALUATION.md` | Program design and decisions |
+| A participant | [Welcome and sample questions](dist/knowledge/Welcome.txt) · [Save your place](dist/participant/Progress.txt) |
+| Running clinics | [Six-month plan](PROGRAM-OUTLINE.md) · [First clinic](program/CLINIC.md) |
+| Setting up Copilot | [Setup and fallback paths](dist/agent/SETUP.md) · [Teams post](dist/participant/Teams-post.txt) |
+| Deciding whether to scale | [Design, evidence and uncertainties](program/DESIGN.md) · [Tenant evaluation](tests/PILOT.md) |
+| Maintaining the materials | [Skill inventory and packaging](SKILL-SET-BUILD-PLAN.md) |
 
-Rebuild the zips after editing a skill: `python pack_skills.py` (checks name, description ≤1,024 chars,
-SKILL.md <20,000 chars). Script self-tests: `python <script> --selftest`.
+Ask Ops answers program questions and basic how-to questions. For more help it offers one specialist and a short message to paste. **Build** handles Lists and flows, **Excel** handles files and refreshes, **Insights** handles KPI questions. Release each when ready. No automatic transfer or shared chat history is assumed.
 
-Status: proxy-tested only; not yet tested in a Copilot tenant.
+**Status** — proposed pilot. The files here are deployment materials. No agents have been published to a tenant by this repository. The [earlier proxy results](tests/agent-proxy/RESULTS.md) and [prior comparison](CAT-SKILLS-EVALUATION.md) concern the original design. They do not validate this release. Keep real cases, links, identities and evidence out of this public repository.

@@ -1,6 +1,6 @@
 ---
 name: pp-advisor
-description: Quick, honest advice on which Microsoft 365 tool fits an operations need. Restates the need, treats any tool the user names as a proposal to test, asks at most two deciding questions, then recommends ONE simplest option and says when a richer one would be justified. Use when the user says "which tool should I use", "should I use Power Automate or", "should I use X or Y", "can Copilot do", "can Power Automate do", "is it better to", "what's the best way to", "is this a good idea", "do I need an app for this", or "do I need Premium / a licence for this". Not for framing a full case (use ops-case-intake), a step-by-step flow build (use flow-guide), building a skill (use skill-coach), or combining workbooks (use excel-consolidate-reconcile).
+description: Quick, honest advice on which Microsoft 365 tool fits an operations need. Restates the need, treats any tool the user names as a proposal to test, asks at most two deciding questions, then recommends ONE simplest option and says when a richer one would be justified. Use when the user says "which tool should I use", "should I use Power Automate or", "should I use X or Y", "can Copilot do", "can Power Automate do", "is it better to", "what's the best way to", "is this a good idea", "do I need an app for this", or "do I need Premium / a licence for this". Not for framing a full case (use ops-case-intake), a step-by-step flow build (use flow-guide), building a skill (ask a champion), or combining workbooks (open Ask Ops for Excel).
 ---
 
 # PP Advisor
@@ -60,7 +60,7 @@ spend more than two turns on one point.
 
 Go up the ladder only as far as the need requires. Stop at the **first rung that does the job**.
 
-**Rung 0 — a built-in feature already does it.** Check first: SharePoint list rules and alerts ("notify me
+**Rung 0 — a built-in feature already does it.** Check first: SharePoint list rules ("notify me
 when…"), retention labels for how long documents are kept (the records team creates and publishes them),
 version history, Excel Power Query for repeat imports, Forms for collecting answers. If one does the job,
 recommend it and stop.
@@ -74,7 +74,7 @@ recommend it and stop.
 | 5 | **SharePoint list + views** | Several people must see "what is open and who has it", with no automation needed yet |
 | 6 | **Human-in-the-loop handoff** | Full automation is blocked by a licence or a missing feature, but a person pasting one result into a known place can start a flow (see below) |
 | 7 | **Power Automate flow (standard connectors)** | Something must happen on a schedule or when something changes: reminders, digests, approvals, copying data between standard services |
-| 8 | **Power Apps canvas app over a SharePoint list** | People need a purpose-built screen to enter or review records and a plain list or form is not enough |
+| 8 | **Optional Power Apps champion consultation** | People need a purpose-built screen to enter or review records and a plain list or form is not enough |
 
 Rung 6 sits between the list and the flow because it is how you stay inside the standard set when a fully
 automatic design would not be. Use it when it genuinely removes the blocker, not as a default.
@@ -97,7 +97,7 @@ Do not manufacture alternatives. If one option clearly fits, offer only that one
 Be the adviser who says "you don't need that yet". Typical, kind pushbacks:
 
 - *"An app"* when a list with a saved view does it: "A list gives you the same table and filters with no
-  build. If people later need a guided entry screen, we add an app on top of the same list."
+  build. If people later need a guided entry screen, a champion can assess whether a custom screen is worth the upkeep."
 - *"An agent"* when a saved prompt does it: "If only you ask this, a prompt is enough. An agent earns its
   place when several people ask the same documents."
 - *"Automate it"* when it runs once a month for five minutes: "The saving is small and a flow has to be
@@ -128,7 +128,7 @@ paste. It is right when the manual step is small and the benefit is in what happ
 
 Before recommending it, say what the person does by hand and what the flow does for them, in one line each.
 When the recommendation has 3 or more steps shared between a person, Copilot and a flow, offer a picture:
-run `python scripts/draw_process.py "<JSON>" --out <name>` with one "Proposed" diagram (lanes = who does
+use a text diagram first. Only if requested and scripts are available, run `python scripts/draw_process.py "<JSON>" --out <name>` with one "Proposed" diagram (lanes = who does
 it; tags `manual`, `ai`, `auto`, `system`). It saves a picture and an editable PowerPoint slide. Always
 give the same flow as one text line too.
 Then the next step is flow-guide to build the flow. Do not describe the flow's steps here.
@@ -140,7 +140,7 @@ instant; they check on a polling interval).
 
 Design for what everyone already has. Say **nothing** about licences when the answer stays standard.
 
-Standard, say nothing: Copilot Chat, skills, Agent Builder (including Power BI via Fabric), Power BI
+Planning baseline only, subject to organiser confirmation of access: Copilot Chat, skills, Agent Builder (including Power BI via Fabric), Power BI
 reports, SharePoint, Lists, Forms, Teams, Excel/Power Query, retention labels (set up by the records team),
 and Power Automate / Power Apps with standard connectors (SharePoint, Outlook, Teams, Excel Online, OneDrive,
 Forms, Approvals, Office 365 Users, Planner).
@@ -169,7 +169,7 @@ Say it clearly, kindly, in one or two lines, then give the nearest workable path
 | If the user wants... | Say | Nearest workable path |
 |---|---|---|
 | Data pulled directly from a core, policy, claims or finance system | Not possible in this setup | Someone exports it (Excel/CSV) to OneDrive or SharePoint, then Copilot, Power Query or a flow works from the file. If the export must be automatic, flag it to the program team |
-| A skill that writes into a SharePoint file or list | Skills cannot update SharePoint in place; they save new files to the user's OneDrive | Human-in-the-loop handoff, or a flow does the writing |
+| A skill that writes into a SharePoint file or list | Skills cannot update SharePoint in place; the user saves the result | Human-in-the-loop handoff, or a flow does the writing |
 | A skill that calls a flow, sends an email, or fetches a web page | Skills cannot do that from their scripts | The user does the last step, or a flow does it |
 | Copilot helping inside the Power Automate designer or Power Apps Studio | Copilot in the Power Automate designer was retired on 30 Nov 2026 and in Power Apps Studio in Jan 2026 | Build by hand in the designer; flow-guide walks through it |
 | Azure OpenAI, AI Foundry, Azure AI Search, code apps, pay-as-you-go document processing, Copilot Cowork, VS Code, GitHub Copilot | Not available here | Copilot Chat, Agent Builder or a skill does the nearest equivalent |
@@ -188,8 +188,8 @@ End every answer with **one next step** and the matching skill:
 |---|---|
 | The need is real but not yet framed (unclear inputs, outputs, examples, owner) | **ops-case-intake** (frames it properly and writes the Case Card) |
 | They chose a flow (or the handoff pattern) and want to build it | **flow-guide** |
-| They chose a skill and want to build it | **skill-coach** |
-| They need to combine or reconcile several Excel files | **excel-consolidate-reconcile** |
+| They chose a skill and want to build it | Optional champion clinic |
+| They need to combine or reconcile several Excel files | Ask Ops for Excel and paste the starter |
 | The answer was "no tool needed, just prompt or file" | No skill; offer to write the saved prompt now |
 
 Offer the hand-off in one sentence, for example: *"Next step: frame this properly with ops-case-intake, so

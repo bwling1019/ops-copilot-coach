@@ -23,7 +23,10 @@ for d in sorted(p for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exist
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(d.rglob("*")):
             if f.is_file() and "__pycache__" not in f.parts:
-                z.write(f, f.relative_to(d).as_posix())
+                member = zipfile.ZipInfo(f.relative_to(d).as_posix())
+                member.create_system = 3
+                member.external_attr = 0o100644 << 16
+                z.writestr(member, f.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     print(f"{zpath.name:36} {len(text):6} chars  {zpath.stat().st_size:7} bytes")
 if bad:
     sys.exit(f"ERROR: limits broken in {bad}")
