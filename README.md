@@ -1,5 +1,7 @@
 # Operations Co-creation Program
 
+**New session?** Start with the [feature map](FEATURE-MAP.md) and [business-user scope](program/SCOPE.md).
+
 Help operations colleagues who have already had training complete a real task, recover when it goes wrong and repeat it weeks later. Start in Teams with **Ask Ops**. Nobody needs to learn agent names, configure a tenant or write a skill to participate.
 
 | If you are… | Start here |

@@ -15,6 +15,10 @@
 | [Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq) uses permitted context. [Fabric IQ](https://learn.microsoft.com/fabric/iq/connectors/agent-builder-overview) is read-only and access varies by user. | No workflow execution, reliable memory or exact model selection assumed. Isolate reporting and verify the actual source. |
 | [Product retirements](https://learn.microsoft.com/en-us/power-platform/important-changes-coming), [SharePoint Alerts retirement](https://support.microsoft.com/en-us/sharepoint/admin/sharepoint-alerts-retirement) and [licensing](https://learn.microsoft.com/en-us/power-platform/admin/pricing-billing-skus) affect lessons. | Guide manual designer actions, prefer list rules for simple changes, and leave premium decisions with organisers. |
 
+## Business-user scope revision
+
+The [scope matrix](SCOPE.md) supersedes the original standard-only assumption. Standard features remain the practice baseline. Specific approved premium scenarios can be coached within the same agents. Licensing, access and business scope are separate checks. Shared instructions travel with direct skills because users can bypass Ask Ops. No fifth agent or licensing questionnaire is necessary.
+
 ## What we are assuming
 
 - Learners have prior training and a work account with Microsoft 365 Copilot Premium plus standard Microsoft 365 services. Their exact service plans, client versions and permissions are unknown. The owner checks actual access rather than inferring it from a licence name.

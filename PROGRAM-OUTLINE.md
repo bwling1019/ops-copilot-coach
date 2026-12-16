@@ -22,7 +22,7 @@ Offer two 60-minute hands-on clinics per month plus optional 20-minute drop-ins 
 
 Ask what repeats, what goes wrong, who owns it and what improvement would be visible. Prefer a weekly task or painful monthly task, approved Microsoft 365 inputs, a small reversible change and a known expected outcome. Start with one made-up example. For ambiguous rules, ask for two more synthetic examples including a failure. An incomplete case can still attend clinic.
 
-Prioritise clear owner + measurable pain + safe inputs + reusable pattern. Defer integrations, restricted data, premium requirements and regulated decisions to the appropriate owner. Record only a short reason and next contact in the private backlog. Never put real exports or run logs in the Teams channel.
+Prioritise clear owner + measurable pain + safe inputs + reusable pattern. Refer integrations to IT and restricted data or regulated decisions to the appropriate owner. [Check scope](program/SCOPE.md) before suggesting premium features. Record only a short reason and next contact in the private backlog. Never put real exports or run logs in the Teams channel.
 
 ## Operating rhythm
 

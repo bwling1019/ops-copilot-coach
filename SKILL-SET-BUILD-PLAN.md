@@ -4,7 +4,7 @@ The [setup map](dist/agent/SETUP.md) owns the agent-to-skill assignments. Start 
 
 ## Release procedure for maintainers
 
-1. Edit the relevant source in skills, shared or dist/agent. Master diagram code lives in shared/draw_process.py. Never edit ZIPs manually. Respect the [authoring brief](skills/AUTHORING-BRIEF.md).
+1. Start at the [feature map](FEATURE-MAP.md). Edit the common scope only in [shared/business-scope.md](shared/business-scope.md). The packager refreshes marked sections in agent and skill instructions. Edit the relevant source in skills, shared or dist/agent. Master diagram code lives in shared/draw_process.py. Never edit ZIPs manually. Respect the [authoring brief](skills/AUTHORING-BRIEF.md).
 2. Use a maintainer Python environment with PyYAML, pandas, openpyxl, python-pptx matplotlib and Pillow. These are local packaging and test dependencies. Learners install nothing.
 3. Run from the repository root.
 

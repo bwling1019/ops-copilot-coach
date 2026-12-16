@@ -13,3 +13,5 @@ Bring one repeated task, a made-up example and what a good result should look li
 Ask Ops may offer one link. Open it and paste the short starter it gives you. Build helps with trackers and flows. Excel helps prepare and compare files. Insights explains reporting figures. Availability varies. You can reopen a favourite directly. Save a few lines about your last successful step and paste them next time.
 
 Keep real names, IDs, screenshots with private data and actual exports out of the pilot. Never post private details in Teams. If a link fails, tell the organiser which coach and what happened. Use the pinned program post for local contacts.
+
+The regional Centre of Excellence (CoE) checks advanced feature approvals. IT owns core-system changes and integrations. Owning a Premium licence does not automatically approve a solution. The organiser can help you find the right contact. Never share keys or credentials.

@@ -11,12 +11,29 @@ setup = (agents / "SETUP.md").read_text(encoding="utf-8")
 skills = {p.parent.name: p.parent for p in (ROOT / "skills").glob("*/SKILL.md")}
 archives = {p.stem: p for p in (DIST / "skills").glob("*.zip")}
 assert archives.keys() == skills.keys(), "Missing or obsolete skill ZIP"
+feature_map = (ROOT / "FEATURE-MAP.md").read_text(encoding="utf-8")
+scope = (ROOT / "shared/business-scope.md").read_text(encoding="utf-8").strip()
+for required in ("regional CoE", "IT", "unrelated", "core-system", "API/HTTP/REST",
+                 "Azure AI Search", "Foundry", "coding tools", "software or libraries",
+                 "Azure AI Document Intelligence", "Power Automate Premium", "Power Apps Premium",
+                 "AI Builder", "Copilot Studio", "Copilot Credits", "expired"):
+    assert required in scope, required
+block = f"<!-- scope:start -->\n{scope}\n<!-- scope:end -->"
+
+
+def check_scope(path):
+    body = path.read_text(encoding="utf-8")
+    assert body.count(block) == 1 and body.count("<!-- scope:start -->") == 1, path
+    assert f"({path.relative_to(ROOT).as_posix()})" in feature_map, path
+    return body
+
+
 assigned = set()
 rows = [line for line in setup.splitlines() if line.startswith("| ") and ".md |" in line]
 assert len(rows) == 4
 for row in rows:
     name, instructions, names, _ = (cell.strip() for cell in row.strip("|").split("|"))
-    body = (agents / instructions).read_text(encoding="utf-8")
+    body = check_scope(agents / instructions)
     assert 0 < len(body) <= 8000, instructions
     selected = [] if names == "None" else names.split(", ")
     assert (name == "Ask Ops") == (not selected)
@@ -31,6 +48,7 @@ for row in rows:
 assert set(skills) - assigned == {"flow-to-guide", "skill-coach"}
 
 for name, directory in skills.items():
+    assert len(check_scope(directory / "SKILL.md")) < 20000
     assert archives[name].stat().st_size <= 50_000_000
     expected = {p.relative_to(directory).as_posix(): p for p in directory.rglob("*")
                 if p.is_file() and "__pycache__" not in p.parts}
@@ -41,7 +59,7 @@ for name, directory in skills.items():
             assert member.count("/") <= 3 and path.stat().st_size <= 25_000_000
             assert z.read(member) == path.read_bytes(), (name, member)
 
-for doc in [ROOT / "README.md", ROOT / "PROGRAM-OUTLINE.md", ROOT / "SKILL-SET-BUILD-PLAN.md",
+for doc in [ROOT / "FEATURE-MAP.md", ROOT / "README.md", ROOT / "PROGRAM-OUTLINE.md", ROOT / "SKILL-SET-BUILD-PLAN.md",
             ROOT / "skills/AUTHORING-BRIEF.md", *agents.glob("*.md"), *(ROOT / "program").glob("*.md")]:
     for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
         if not target.startswith(("https://", "#")):
