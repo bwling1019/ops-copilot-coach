@@ -22,7 +22,7 @@ merge query that the user would add.
 
 A flow could read the summary table, build an HTML table and email it. Microsoft documents the pattern:
 **Select** (shape columns) > **Create HTML table** > **Send an email (V2)** with the table output in the body.
-The flow-guide skill can guide the build.
+For a flow open Ask Ops for the Build link.
 
 ## Sources (checked with Microsoft Learn search, 2026-12-12)
 

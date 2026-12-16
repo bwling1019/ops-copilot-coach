@@ -1,0 +1,17 @@
+Operations Co-creation Program | Quick help
+Organiser: publish only tested entries and remove this line. Reviewed [date] · [support contact]
+
+I need a tracker, a reminder or help with a flow.
+Open Build [approved link]
+Paste: “I check for late items every Friday. Show me the simplest way to see what needs action.”
+
+I want to combine or compare spreadsheets.
+Open Excel [approved link]
+Paste: “I receive two files each month. Can you show me how to refresh the combined table and check the row counts?”
+
+I need to understand a reporting figure.
+Open Insights [approved link]
+Paste: “Can you help me check the measure, period and filters before I explain the movement?”
+
+For dates, general questions or anything else, open Ask Ops [approved link] or contact the organiser.
+Use only invented examples in the pilot. Chat history does not move between coaches.

@@ -17,7 +17,7 @@ canvas app over a SharePoint list.
 | **KPI questions on a Power BI report** | Agent Builder agent over the Power BI data (via Fabric); the user only sees what they already have access to | Definitions are disputed or data needs fixing: that is a report/model change, take it to the program team | An agent answers questions; it does not change reports. Put definitions in the agent's instructions |
 | **Drafting reports and commentary** | Saved prompt in Copilot Chat with the data and last period's example | Same method each period on uploaded files, producing a Word or Excel file: Copilot skill | Always review figures; Copilot drafts, a person signs off. Use masked samples |
 | **Procedure Q&A** (staff asking how to do things) | Agent Builder agent with SharePoint knowledge | Answers must be exact and change daily, or the procedure is not written down: fix the documents first | Only works as well as the documents; keep one current version. The agent should say when it doesn't know. Put in its instructions: cite the document and page for every answer; for learning, offer a 5-question quiz on a chosen procedure with answers and page references. Check the knowledge limits in your tenant (number of SharePoint files) before pointing it at a large library |
-| **Anything pulled from a core system** | Not possible directly. Someone exports to Excel/CSV, then use Copilot, Power Query or a flow on the file | The export must be automatic: flag to the program team (likely needs a premium connector or IT help) | Don't promise it. Narrow the case to what the exported file allows |
+| **Core-system information** | Refer to IT | No integration or export instructions | Use an independent synthetic example only |
 | **Copy a Copilot result into a system** | Human-in-the-loop handoff: user pastes the result into a known list item or sends it to a known mailbox; a flow reacts | The paste step itself becomes the pain (many a day): rethink the design with ops-case-intake | List and email triggers are not instant; they check on a polling interval, so allow a few minutes |
 
 ## Quick pushbacks
@@ -28,7 +28,7 @@ canvas app over a SharePoint list.
 | "Build an agent" | A saved prompt if only one person asks; an agent when several people ask the same documents |
 | "Automate it" | Check frequency and cost of slipping; monthly and five minutes is rarely worth a flow |
 | "Approval workflow" | Ask who actually says no. If nobody, use a form plus a notification |
-| "Copilot Studio" | Not by default; needs Copilot Credits to be confirmed first. Agent Builder or a flow usually does it |
+| "Copilot Studio" | Prefer Agent Builder. Guide Studio only within current organiser approval for the exact scenario. |
 
 ## Verified platform notes (Microsoft Learn, checked 2026-12-12)
 
@@ -65,7 +65,7 @@ Exact polling intervals per connector, list item limits, flow run quotas and any
 
 ## Verified patterns (Microsoft Learn, checked 2026-12-12)
 
-**Before L4, check for a built-in feature** (no build at all): SharePoint list alerts and rules, version
+**Before L4, check for a built-in feature** (no build at all): SharePoint list rules, version
 history, retention labels, Power Query. Verified patterns (Microsoft Learn, 2026-12-12):
 - *Retention that starts after review:* a retention label can **start the retention period when the
   item is labelled**. One label per document type, applied by the reviewer at review (no build), starts
@@ -75,7 +75,4 @@ history, retention labels, Power Query. Verified patterns (Microsoft Learn, 2026
   the item as a record, which blocks edits and deletion. The records team creates and publishes labels.
   Avoid "run a Power Automate flow at the end of the retention period": it needs a premium plan.
   (learn.microsoft.com/purview/retention, learn.microsoft.com/purview/retention-label-flow)
-- *Data from a system with no connection:* the person exports the file by hand into a set SharePoint or
-  OneDrive folder; a skill or Power Query does the rest. A person can also paste a Copilot result into a
-  known list or file that starts a flow. Partly manual is fine when the licence blocks full automation.
-
+- For restricted inputs refer to IT. Practise only with an independent invented example.

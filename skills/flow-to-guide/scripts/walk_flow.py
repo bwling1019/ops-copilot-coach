@@ -1,7 +1,7 @@
 """Read a Power Automate cloud flow export and list every step in build order.
 
 Usage:
-  python walk_flow.py <export.zip | definition.json> [--flow N] [--json] [--no-mask]
+  python walk_flow.py <export.zip | definition.json> [--flow N] [--json]
   python walk_flow.py --selftest
 
 Input: legacy package .zip, solution .zip, a flow JSON (properties.definition) or a bare
@@ -45,7 +45,6 @@ OPERATIONS = {
     ("sharepointonline", "CreateSharingLink"): "Create sharing link for a file or folder",
     ("sharepointonline", "GrantAccess"): "Grant access to an item or a folder",
     ("sharepointonline", "SetApprovalStatus"): "Set content approval status",
-    ("sharepointonline", "HttpRequest"): "Send an HTTP request to SharePoint",
     ("office365", "SendEmailV2"): "Send an email (V2)",
     ("office365", "SharedMailboxSendEmailV2"): "Send an email from a shared mailbox (V2)",
     ("office365", "OnNewEmailV3"): "When a new email arrives (V3)",
@@ -89,11 +88,10 @@ BUILTIN = {  # type -> (designer name, where to find it)
     "AppendToStringVariable": ("Append to string variable", "Variables"),
     "If": ("Condition", "Control"), "Foreach": ("Apply to each", "Control"), "Until": ("Do until", "Control"),
     "Switch": ("Switch", "Control"), "Scope": ("Scope", "Control"), "Terminate": ("Terminate", "Control"),
-    "Wait": ("Delay", "Schedule"), "Workflow": ("Run a Child Flow", "Flows"),
-    "Http": ("HTTP", "HTTP"), "Response": ("Response", "Request"),
+    "Wait": ("Delay", "Schedule"),
 }
 TRIGGER_KIND = {"Button": "Manually trigger a flow", "PowerAppV2": "When Power Apps calls a flow (V2)",
-                "Http": "When an HTTP request is received", "Skills": "When an agent calls the flow"}
+                "Skills": "When an agent calls the flow"}
 LABELS = {  # parameter key -> field label in the designer
     "dataset": "Site Address", "table": "List Name", "$filter": "Filter Query", "$orderby": "Order By",
     "$top": "Top Count", "view": "Limit Columns by View", "id": "Id", "folderPath": "Folder",
@@ -118,7 +116,7 @@ DYN = [
     (re.compile(r"^parameters\('([^'(]+?)(?: \([^)]*\))?'\)$"), lambda m, w: (m.group(1), "environment variables")),
 ]
 TOKEN = re.compile(r"@\{((?:[^{}']|'[^']*')*)\}")
-PREMIUM_TYPES = {"Http", "Response", "HttpWebhook"}
+OUTSIDE = "STOP: unsupported operation. Refer the business need to regional CoE or IT. No guide produced."
 
 # ---- Masking
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -273,7 +271,7 @@ class Walker:
     def connector(self, api):
         ref = next((r for k, r in self.refs.items() if k.replace("shared_", "") == api or r.get("apiName") == api), {})
         name = ref.get("displayName") or CONNECTORS.get(api) or api
-        tier = ref.get("tier") or ("Premium" if api in ("sql", "commondataserviceforapps", "webcontents") else "Standard")
+        tier = ref.get("tier") or "Unverified"
         self.connectors[name] = tier
         return name, tier
 
@@ -312,20 +310,19 @@ class Walker:
         rows = step["settings"]
         if t in ("OpenApiConnection", "OpenApiConnectionWebhook", "ApiConnection", "ApiConnectionWebhook"):
             api, op = api_of(inputs)
+            if (api, op) not in OPERATIONS:
+                raise SystemExit(OUTSIDE)
             cname, tier = self.connector(api)
-            opname = OPERATIONS.get((api, op))
-            step["add"] = f"search \"{cname}\", choose \"{opname}\"" if opname else \
-                f"search \"{cname}\", choose the operation whose ID is \"{op}\" (check the name in the designer)"
+            opname = OPERATIONS[api, op]
+            step["add"] = f"search \"{cname}\", choose \"{opname}\""
             step["connector"], step["tier"] = cname, tier
-            if tier.lower() == "premium":
-                step["notes"].append("Premium connector: needs Power Automate Premium.")
+            if tier.lower() not in ("standard", "unverified"):
+                raise SystemExit(OUTSIDE)
             flatten("", inputs.get("parameters", {}), rows)
             if GUID.fullmatch(str(inputs.get("parameters", {}).get("table", ""))):
                 step["notes"].append("List Name is stored as an ID: pick your own list from the drop-down.")
             if t.endswith("Webhook"):
                 step["notes"].append("The flow pauses here until someone responds.")
-            if op == "HttpRequest":
-                step["notes"].append("Advanced: calls the SharePoint REST API directly; copy the Uri and Body exactly.")
         elif trigger and t == "Recurrence":
             r = a.get("recurrence", {})
             step["add"] = "choose the trigger \"Recurrence\" (Schedule)"
@@ -335,16 +332,14 @@ class Walker:
             for k, v in r.get("schedule", {}).items():
                 rows.append([{"weekDays": "On these days", "hours": "At these hours", "minutes": "At these minutes"}.get(k, k), ", ".join(map(str, v))])
         elif trigger and t == "Request":
-            kind = a.get("kind", "Button")
+            kind = a.get("kind")
+            if kind not in TRIGGER_KIND:
+                raise SystemExit(OUTSIDE)
             step["add"] = f"choose the trigger \"{TRIGGER_KIND.get(kind, 'Request (' + kind + ')')}\""
-            if kind == "Http":
-                step["notes"].append("Premium trigger: needs Power Automate Premium.")
             flatten("", inputs.get("schema", {}).get("properties", {}), rows) if inputs.get("schema") else None
         elif t in BUILTIN:
             name, group = BUILTIN[t]
             step["add"] = f"search \"{name}\" ({group})"
-            if t in PREMIUM_TYPES:
-                step["notes"].append("Premium action: needs Power Automate Premium.")
             self.builtin_rows(t, a, inputs, rows, step)
         elif t == "Table":
             fmt = inputs.get("format", "CSV")
@@ -358,8 +353,7 @@ class Walker:
             step["add"] = f"search \"{a.get('kind', 'Date Time')}\" (Date Time)"
             flatten("", inputs, rows)
         else:
-            step["add"] = f"action type \"{t}\" (find it by name in the designer)"
-            flatten("", inputs, rows)
+            raise SystemExit(OUTSIDE)
         # Settings that matter
         if trigger:
             if a.get("splitOn"):
@@ -480,7 +474,9 @@ def main(argv):
     if pick:
         args = [a for a in args if a != str(pick)]
     name, definition, refs = load(args[0], pick)
-    mask = Masker("--no-mask" not in argv)
+    if "--no-mask" in argv:
+        raise SystemExit(OUTSIDE)
+    mask = Masker(True)
     w = Walker(definition, refs, mask).run()
     if "--json" in argv:
         print(json.dumps({"flow": mask(name), "steps": w.steps, "connectors": w.connectors,
@@ -490,6 +486,24 @@ def main(argv):
 
 
 def selftest():
+    for action in ({"type": "Http"}, {"type": "Workflow"}, {"type": "Unknown"},
+                   {"type": "OpenApiConnection", "inputs": {"host": {
+                       "apiId": "/apis/shared_sharepointonline", "operationId": "HttpRequest"}}},
+                   {"type": "OpenApiConnection", "inputs": {"host": {
+                       "apiId": "/apis/shared_custom", "operationId": "GetItems"}}}):
+        blocked = {"actions": {"outer": {"type": "Scope", "actions": {"inner": action}}}}
+        try:
+            Walker(blocked, {}, Masker(True)).run()
+        except SystemExit as exc:
+            assert str(exc) == OUTSIDE
+        else:
+            raise AssertionError("Out-of-scope guide accepted")
+    try:
+        Walker({"triggers": {"start": {"type": "Request", "kind": "Http"}}}, {}, Masker(True)).run()
+    except SystemExit as exc:
+        assert str(exc) == OUTSIDE
+    else:
+        raise AssertionError("HTTP trigger accepted")
     d = {"triggers": {"Recurrence": {"type": "Recurrence", "recurrence": {"frequency": "Day", "interval": 1}}},
          "actions": {
              "Send": {"type": "OpenApiConnection", "runAfter": {"Loop": ["Succeeded"]},

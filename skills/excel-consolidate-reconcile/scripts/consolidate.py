@@ -326,6 +326,19 @@ def unit_hint(values):
 
 # --------------------------------------------------------------------------- reconciliation
 def reconcile(comb, ctl, key, amount, tol):
+    if not math.isfinite(tol) or tol < 0:
+        raise UserError("Use a finite, non-negative matching tolerance.")
+    for side, frame in (("source", comb), ("control", ctl)):
+        if frame is None:
+            continue
+        if frame.empty:
+            raise UserError(f"Unable to verify: no rows in the {side}.")
+        if amount and (frame[amount].isna().any() or not frame[amount].map(math.isfinite).all()):
+            raise UserError(f"Unable to verify: missing or invalid {side} amount. Check the original rows.")
+        if key and ctl is not None:
+            keys = frame[key].astype("string").str.strip().str.upper()
+            if keys.isna().any() or keys.eq("").any() or keys.duplicated().any():
+                raise UserError(f"Unable to verify: missing or repeated {side} key. Provide one row per key.")
     res = {}
     src_rows = comb.groupby("Source").size()
     tot = comb.groupby("Source")[amount].sum(min_count=1).fillna(0.0) if amount else None
@@ -499,8 +512,8 @@ def write_workbook(out_path, comb, res, map_rows, notes, units, args, ctl_name, 
         r = put_table(rc, r, ["Key status", "Keys", "Sum of absolute differences"], rows, num_cols={2}, int_cols={1})
     checks = []
     if det is not None:
-        checks += [["Keys repeated within the source files (amounts summed per key)", res["dup_src"]],
-                   ["Keys repeated within the control file (amounts summed per key)", res["dup_ctl"]],
+        checks += [["Keys repeated within the source files", res["dup_src"]],
+                   ["Keys repeated within the control file", res["dup_ctl"]],
                    ["Source rows with no key (listed in Breaks)", res["nokey_src"]],
                    ["Control rows with no key (listed in Breaks)", res["nokey_ctl"]]]
     if checks:
@@ -535,9 +548,9 @@ def write_workbook(out_path, comb, res, map_rows, notes, units, args, ctl_name, 
 
     nt = wb.create_sheet("Notes")
     lines = [f"Run date: {today}", f"Tolerance for a match: {args.tol:g}",
-             "Keys are compared ignoring capital letters and spaces at the ends; amounts are summed per key first.",
+             "Keys are compared ignoring capital letters and spaces at the ends; matching requires one row per key.",
              "Amounts: currency symbols and thousands commas removed; (123) read as negative; amounts that look "
-             "ambiguous (for example 1.234,56) are left blank and listed below, never guessed.",
+             "ambiguous (for example 1.234,56) stop the run for review.",
              "Units are reported only. Nothing was converted."] + notes + [
              "What this does NOT show: that the source files or the control file are correct, that nothing is missing "
              "from both, or that a matching key means the same transaction. It only shows how these files agree on the key and amount."]
@@ -650,10 +663,6 @@ def run(args):
         if len(meds) > 1 and max(meds) / min(meds) >= 100:
             notes.append("UNIT WARNING: typical amounts differ by 100x or more between files. One may be in millions or "
                          "thousands and the other in full units. Nothing was converted; check before trusting the totals.")
-    if args.control and ctl is not None and res.get("detail") is not None:
-        if res["dup_src"] or res["dup_ctl"]:
-            notes.append(f"Repeated keys: {res['dup_src']} in the source files, {res['dup_ctl']} in the control file. "
-                         "Amounts were summed per key before comparing.")
     out = Path(args.out)
     write_workbook(out, comb, res, map_rows, notes, units, args, ctl_name, key, amount)
 
@@ -683,6 +692,18 @@ def run(args):
 def selftest():
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
+        good = pd.DataFrame({"Source": ["demo"], "ID": ["A"], "Amount": [0.0]})
+        for invalid in (good.assign(Amount=float("nan")), good.assign(Amount=float("inf")),
+                        good.assign(ID=None), good.assign(ID=" "),
+                        pd.concat([good.assign(Amount=40), good.assign(ID=" a ", Amount=60)])):
+            other = good.assign(Amount=100) if len(invalid) > 1 else good
+            for src, control in ((invalid, other), (other, invalid)):
+                try:
+                    reconcile(src, control, "ID", "Amount", 0)
+                except UserError as exc:
+                    assert "Unable to verify" in str(exc)
+                else:
+                    raise AssertionError("Invalid input accepted")
         # North.xlsx: title row above the header, a Total row, a Summary sheet, a text amount
         wb = Workbook()
         ws = wb.active

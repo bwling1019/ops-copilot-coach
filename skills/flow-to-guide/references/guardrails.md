@@ -21,4 +21,4 @@ Adapted from the guardrail patterns in PnP sharepoint-skills, power-automate-doc
 | Rich text or HTML from a trigger into a plain-text column | Raw tags show up | "Convert HTML to text before saving it." |
 | Post adaptive card and wait for a response / approvals | The run pauses until someone answers; it can wait days | "The flow waits here until the person responds." |
 | Environment variables in fields | Empty value means the step fails | "Set the environment variable, or type your own value instead." |
-| Premium connector, or the built-in **HTTP** action (script NOTE says Premium) | Needs Power Automate Premium | "This step needs a Premium licence — check before building." SharePoint's "Send an HTTP request to SharePoint" is Standard; only the script's NOTE decides. |
+| HTTP or custom operation, even in SharePoint | Outside scope | Stop the guide and refer to regional CoE or IT. A connector tier cannot clear this restriction. |
