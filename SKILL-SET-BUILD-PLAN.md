@@ -1,17 +1,18 @@
 # Maintain the program kit
 
-The [setup map](dist/agent/SETUP.md) owns the agent-to-skill assignments. Start small. Ask Ops has zero skills. Build combines short solution design with coaching in its instructions. A separate design skill, large project workbook and automatic dispatcher can wait until a repeat failure demonstrates a need.
+The [setup map](dist/agent/SETUP.md) owns the agent-to-skill assignments. Start small. Ask Ops has zero skills. Build combines short solution design with coaching in its instructions. pp-advisor owns combined design. Process handles evidence capture and skill creation. See the [practical guide](program/PLAYBOOK.md).
 
 ## Release procedure for maintainers
 
 1. Start at the [feature map](FEATURE-MAP.md). Edit the common scope only in [shared/business-scope.md](shared/business-scope.md). The packager refreshes marked sections in agent and skill instructions. Edit the relevant source in skills, shared or dist/agent. Master diagram code lives in shared/draw_process.py. Never edit ZIPs manually. Respect the [authoring brief](skills/AUTHORING-BRIEF.md).
-2. Use a maintainer Python environment with PyYAML, pandas, openpyxl, python-pptx matplotlib and Pillow. These are local packaging and test dependencies. Learners install nothing.
+2. Use a maintainer Python environment with PyYAML, pandas, openpyxl, python-pptx, python-docx, matplotlib and Pillow. These are local packaging and test dependencies. Learners install nothing.
 3. Run from the repository root.
 
 ```powershell
 python shared/draw_process.py --selftest
 python skills/flow-to-guide/scripts/walk_flow.py --selftest
 python skills/excel-consolidate-reconcile/scripts/consolidate.py --selftest
+python tests/test_manual.py
 python pack_skills.py
 python tests/check_release.py
 git diff --check

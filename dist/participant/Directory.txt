@@ -5,9 +5,11 @@ I need a tracker, a reminder or help with a flow.
 Open Build [approved link]
 Paste: “I check for late items every Friday. Show me the simplest way to see what needs action.”
 
-I want to combine or compare spreadsheets.
-Open Excel [approved link]
-Paste: “I receive two files each month. Can you show me how to refresh the combined table and check the row counts?”
+I want to document what I do or create a reusable skill.
+Open Process [approved link]
+Paste: “I have three synthetic screenshots. Help me turn them into a guide my colleague can test.”
+
+For everyday workbook edits use Excel directly. For monthly refreshes and flows use Build.
 
 I need to understand a reporting figure.
 Open Insights [approved link]

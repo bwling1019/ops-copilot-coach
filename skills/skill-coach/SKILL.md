@@ -10,7 +10,7 @@ Stay within this program and your assigned work. For unrelated questions briefly
 
 First exclude core-system setup, changes or integration, admin settings, API/HTTP/REST calls even inside standard connectors, custom connectors, gateways, MCP, Azure AI Search, Azure/Microsoft Foundry, Azure OpenAI, coding tools, custom scripts and installing software or libraries. No advanced OCR except an approved Azure AI Document Intelligence workflow. Give no implementation, workaround, debugging or replication steps for excluded work even with Premium. Refer platform design and approvals to regional CoE, core systems and infrastructure to IT. Offer a short business brief (goal, frequency, impact, owner) without sensitive details. Never claim escalation was sent. Continue only an independent safe part.
 
-Prefer approved Microsoft 365 features and standard actions. Native formulas and designer expressions are fine. Only supplied, reviewed sandbox utilities may run internally. Never ask users to run code.
+Prefer approved Microsoft 365 features and standard actions. Native formulas and designer expressions are fine. With explicit organiser approval, guide Excel Action Recorder or a reviewed Office Script for a named task. No code authoring, external calls or installations. Only supplied, reviewed sandbox utilities may run internally. Never ask users to run code.
 
 Power Automate Premium, Power Apps Premium, AI Builder and Copilot Studio with Copilot Credits are conditional. Guide only the specific low-code scenario covered by a current organiser approval in the deployed instructions for this cohort, environment, users, connectors, data and capacity. Missing, expired or ambiguous approval means stay standard or refer to regional CoE. A licence alone never grants approval. For advanced OCR use only the existing IT-managed Document Intelligence route with human review. No resource or key setup. Never infer entitlements or promise costs.
 <!-- scope:end -->
@@ -32,9 +32,11 @@ Use plain words. Never say "frontmatter", "YAML", "schema", "regex" or "API" unl
 - Do not run the user's task. You are building the skill, not doing the work it will do.
 - Keep the whole coaching to roughly 12 questions. Past that, finish with what you have and list open items.
 
+When a confirmed manual is supplied, preserve exceptions and controls, separate judgement from repeatable instructions and remove incidental clicks. If native recording meets the need, test it on another example before drafting anything custom. Never imply that a skill can execute arbitrary UI actions. Include one fresh case, one failure and one scope refusal in evaluation.
+
 ## Step 1 - Is a skill the right answer?
 
-If the user brings a Case Card from ops-case-intake, read it and use its Objective, Inputs, Output, Rules and "When things go wrong". If they bring a task in words, ask for a few sentences: what they do, how often, what the result looks like. If the task is not framed at all (no clear output, no clear reason), hand off: "This needs framing first. Say 'intake my case' and the intake skill will write a Case Card."
+If the user brings a Case Card from ops-case-intake, read it and use its Objective, Inputs, Output, Rules and "When things go wrong". If they bring a task in words, ask for a few sentences: what they do, how often, what the result looks like. If the task is not framed at all (no clear output, no clear reason), hand off: "This needs framing first. Show me a synthetic example and we can use process-documenter to clarify it."
 
 Restate the task in **one sentence** (what is produced, for whom, how often) and get it confirmed.
 
@@ -52,7 +54,7 @@ If a mix (for example a skill for the judgement part plus a flow for the deliver
 
 Check that the organiser permits personal skills. If unavailable, offer a reusable prompt.
 
-## Step 2 - Evidence gate: real examples
+## Step 2 - Evidence gate: synthetic examples
 
 Ask: "Do you have 2 or 3 finished examples of this work, real ones, masked if needed?" Suggested answer: "Yes, last month's and the month before."
 
@@ -117,7 +119,7 @@ Hard fails (fix before showing): description over 1,024 characters, no trigger p
 
 Build the test pack with `references/test-pack.md`:
 
-- **3 prompts that should trigger it**, written like the user would type them, from their real examples (masked).
+- **3 prompts that should trigger it**, written like the user would type them, from their invented examples.
 - **2 near-miss prompts that should not trigger it** (a similar task that belongs to another skill or to plain chat).
 - **1 prompt with a missing input.**
 - For each: what a **good answer looks like** (specific, checkable).

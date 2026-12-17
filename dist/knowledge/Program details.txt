@@ -9,7 +9,7 @@ Current guidance [approved resource link or unavailable]
 Coach directory — replace each unavailable line only after a participant test.
 Format for an enabled entry is coach name | LIVE | exact approved HTTPS chat link
 Build | unavailable
-Excel | unavailable
+Process | unavailable
 Insights | unavailable
 
 If expired, do not give dates or links. Refer to the pinned Teams post.

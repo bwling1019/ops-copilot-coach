@@ -7,7 +7,7 @@ Follow the [scope matrix](../../program/SCOPE.md). The public kit approves no pr
 ## Minimum pilot
 
 1. Name an owner and backup. Confirm policy for synthetic training, approved sites, accounts and who can use, create and share agents. Test Microsoft 365 Copilot in Teams desktop and web with an ordinary learner. No tenant admin work is part of a clinic.
-2. Create **Build** in Agent Builder. Paste [Build instructions](AGENT-INSTRUCTIONS.md). Under skills upload the individual ZIPs from [dist/skills](../skills) shown below if permitted. Test before sharing. No end user has to install the ZIPs. For a minimal tracker pilot, lists-guide and outcome-check suffice. Remove task-specific instructions for disabled capabilities from the local copy. Preserve the entire shared scope.
+2. Create **Solution Coach** (directory name **Build**) in Agent Builder. Paste [Build instructions](AGENT-INSTRUCTIONS.md). Under skills upload the individual ZIPs from [dist/skills](../skills) shown below if permitted. Test before sharing. No end user has to install the ZIPs. For a minimal tracker pilot, lists-guide and outcome-check suffice. Remove task-specific instructions for disabled capabilities from the local copy. Preserve the entire shared scope.
 3. Share with the pilot as chat users, give a backup maintainer appropriate owner access, and copy the actual chat link. Check knowledge permissions independently. Open the link as a non-owner and confirm where it lands. Repeat for each additional coach only when ready.
 4. In a private, approved SharePoint folder place [Welcome](../knowledge/Welcome.txt) and a completed local copy of [Program details](../knowledge/Program%20details.txt). Replace all placeholders. Set a short expiry and publish only verified LIVE entries. Give the cohort read access and restrict editing to organisers. Keep archives, drafts and case files outside the search scope.
 5. Create **Ask Ops** with [these instructions](ASK-OPS.md), no skills and only those two knowledge files. Prefer specified sources for program facts. Leave broad mail, web and Fabric capabilities off here. Suggested prompts include “What can I bring?”, “What is a flow?”, “I keep chasing overdue reviews” and “How do I continue?”. Test expiry, conflicting sources and an unavailable coach. If links are lost or rewritten, use a checked [static directory](../participant/Directory.txt) on SharePoint and have the guide name one entry.
@@ -19,11 +19,15 @@ Follow the [scope matrix](../../program/SCOPE.md). The public kit approves no pr
 | Name | Instructions | Skill ZIP names without extension | Extra knowledge or capability |
 |---|---|---|---|
 | Ask Ops | ASK-OPS.md | None | Welcome and current Program details |
-| Build | AGENT-INSTRUCTIONS.md | ops-case-intake, pp-advisor, lists-guide, flow-guide, flow-fix, outcome-check | Approved local build recipes only |
-| Excel | EXCEL.md | power-query-guide, excel-consolidate-reconcile | Only enable reconciliation after script checks |
-| Insights | INSIGHTS.md | kpi-review | Approved definitions and Fabric for verified users |
+| Build | AGENT-INSTRUCTIONS.md | ops-case-intake, pp-advisor, lists-guide, flow-guide, flow-fix, outcome-check, power-query-guide, agent-builder-guide | Approved local build recipes only |
+| Process | PROCESS.md | process-documenter, skill-coach | Approved SOP template if available. Test image access first |
+| Insights | INSIGHTS.md | kpi-review | Optional only after comparative validation. Approved definitions and Fabric |
 
-The remaining flow-to-guide and skill-coach ZIPs are optional maintainer tools. Keep exports out of participant conversations. Do not install the legacy seven-skill combination. Existing agents need explicit instruction and ZIP updates. Removing a link does not revoke access.
+Give learners the [capture sheet](../participant/Capture.txt). Use screenshots from synthetic tasks only. Confirm the approved sandbox has python-docx and Pillow and can access original images. If either check fails use the Word placeholder path. Never ask learners to install packages.
+
+Create **Process and Skill Coach** (Process) for the first documentation clinic. The first three rows are the target deployment. Insights stays unavailable pending [pilot evidence](../../tests/PILOT.md). Retire any old Excel agent links and revoke obsolete access. Use Excel directly or Build for repeatable preparation. Move skill-coach from champion-only use to Process after checking local authoring rights. No duplicate Excel agent.
+
+The remaining flow-to-guide and excel-consolidate-reconcile ZIPs are optional reviewed champion utilities. Keep exports out of participant conversations. Do not install the legacy seven-skill combination. Existing agents need explicit instruction and ZIP updates. Removing a link does not revoke access.
 
 ## Owner decisions and fallback paths
 
