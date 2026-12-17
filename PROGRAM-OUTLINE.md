@@ -4,17 +4,17 @@
 
 ## Start small
 
-Proposed pilot of 5–8 colleagues with mixed confidence, a facilitator and a backup champion. Invite people who stopped using the tools after training. Start with the [Teams post](dist/participant/Teams-post.txt), Ask Ops and Build. Make one tracker with synthetic rows. Open Excel and Insights only after their own checks pass. Wider cohort of 15–25 is conditional on pilot evidence. These are planning assumptions, not confirmed enrolment or dates.
+Proposed pilot of 5–8 colleagues with mixed confidence, a facilitator and a backup champion. Invite people who stopped using the tools after training. Start from the [Teams post](dist/participant/Teams-post.txt) with Ask Ops, Process and Build. Use the [practical guide](program/PLAYBOOK.md) for examples and alternatives. Wider cohort of 15–25 is conditional on pilot evidence. These are planning assumptions, not confirmed enrolment or dates.
 
 | When | Activity | Evidence to keep privately |
 |---|---|---|
 | Before launch, 2–3 weeks | Organiser completes [setup](dist/agent/SETUP.md), tests a participant account and rehearses an access failure. Recruit a process owner. | Signed-off routes, support cover, observed limitations |
-| Month 1 | [First clinic](program/CLINIC.md), repeat the next week with a different task. Each person chooses one recurring pain point. | Baseline minutes and errors, saved checkpoint, unaided restart |
-| Month 2 | Build a list view or rule. Add a standard flow only where a schedule, action or routing is needed. | Correct result, excluded item, second run and recovery |
-| Month 3 | Choose a repeatable file refresh or deepen the tracker. Compare one-off work with Power Query. | Independently refresh a changed sample or extend a view |
-| Month 4 | Solve a second problem with a peer. Optional guided Agent Builder session using one approved procedure and an unanswered question. | Participant demonstrates what to do when evidence is missing |
-| Month 5 | Reuse a colleague’s recipe. Optional KPI clinic if approved, otherwise use labelled synthetic totals. | Source checked by owner, independent adaptation |
-| Month 6 | Champions lead, participants demonstrate the second case and discuss what failed. Retire unused materials. | 30-day use, net effort, support load and named owner for each shared solution |
+| Month 1 | Demonstrate an existing task with synthetic screenshots and a narration. Use Process to draft and confirm an SOP. | Baseline effort, exceptions, approved improvement goal |
+| Month 2 | Try native Excel or PowerPoint recording if present. Simplify a repeated task using a prompt, formula or Power Query. | Repeat on a changed example and record missing steps |
+| Month 3 | Run the [tracker clinic](program/CLINIC.md). Add a rule or flow only where needed. | Correct rows, safe recipient and recovery after an error |
+| Month 4 | Build a combined process with one verified handoff at a time. Optionally use an approved recorded Office Script. | Freshness check and safe repeat run |
+| Month 5 | Create an approved SharePoint-grounded agent or reusable instruction skill where it adds value. Compare native reporting if relevant. | Verified answer, missing evidence and refusal case |
+| Month 6 | Redocument the improved process. A peer follows it independently. Champions review reuse. | Before and after minutes, mistakes, support effort, owner and 30-day follow-up |
 
 Offer two 60-minute hands-on clinics per month plus optional 20-minute drop-ins on alternate weeks. Use the last ten minutes of the second clinic for a participant demo. Combine sessions if demand is low. No compulsory app, skill, agent or new project every month. Power Apps is an optional champion consultation when a list form demonstrably fails. Full Copilot Studio requires separate approval and cost review. Agent Builder is sufficient for the core program.
 

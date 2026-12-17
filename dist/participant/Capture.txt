@@ -1,0 +1,15 @@
+Show how you work · private practice notes
+Use made-up data. Close unrelated windows. Keep identifiers, notifications and credentials out of every picture. Do not record restricted systems.
+
+Goal and intended reader
+Starting materials and expected result
+For each step give the image ID (01.png, 02.png…), action, reason, expected screen and what to do if it differs.
+Which values change each time?
+Which decisions require a person?
+What can go wrong?
+How do you know it is correct?
+
+Paste into Process with approved screenshots:
+“Create a draft SOP from these examples. Separate what is visible from what I said or you inferred. Ask about missing decisions. Confirm image order before generating the manual. Suggest one simplification and give me a short brief for Build.”
+
+Review the original images and captions, then have a colleague follow the draft with a different example. Keep the approved version separate from drafts.

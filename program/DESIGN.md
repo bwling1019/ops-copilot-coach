@@ -1,6 +1,8 @@
 # Why one starting point and three optional specialists
 
-**Decision record · 16 December 2026.** The guide should answer common questions without forcing another click. A specialist is justified by a longer build, file execution or governed report access. Nobody needs to understand this division. The guide has no scripts or skill dependency. Repeat users can bypass it. If people use the directory more successfully than the guide, keep the directory and simplify the guide.
+**Decision record · 16 December 2026.** The guide should answer common questions without forcing another click. A specialist is justified by a longer build or a procedure that needs reconstruction. Reporting remains conditional. Nobody needs to understand this division. The guide has no scripts or skill dependency. Repeat users can bypass it. If people use the directory more successfully than the guide, keep the directory and simplify the guide.
+
+See the [17 December revision](PLAYBOOK.md) for the current three-coach pilot. Earlier material describes the rationale and baseline only.
 
 ## What informed the design
 

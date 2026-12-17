@@ -30,14 +30,17 @@ def check_scope(path):
 
 assigned = set()
 rows = [line for line in setup.splitlines() if line.startswith("| ") and ".md |" in line]
-assert len(rows) == 4
+expected_counts = {"Ask Ops": 0, "Build": 8, "Process": 2, "Insights": 1}
+assert len(rows) == len(expected_counts)
+assert {row.split("|")[1].strip() for row in rows} == set(expected_counts)
+assert {row.split("|")[2].strip() for row in rows} == {p.name for p in agents.glob("*.md") if p.name != "SETUP.md"}
 for row in rows:
     name, instructions, names, _ = (cell.strip() for cell in row.strip("|").split("|"))
     body = check_scope(agents / instructions)
     assert 0 < len(body) <= 8000, instructions
     selected = [] if names == "None" else names.split(", ")
     assert (name == "Ask Ops") == (not selected)
-    assert len(selected) <= 8
+    assert len(selected) == expected_counts[name] <= 8
     count = 0
     for skill in selected:
         assert skill not in assigned and skill in body, skill
@@ -45,7 +48,7 @@ for row in rows:
         with zipfile.ZipFile(archives[skill]) as z:
             count += len(z.namelist())
     assert count <= 350, name
-assert set(skills) - assigned == {"flow-to-guide", "skill-coach"}
+assert set(skills) - assigned == {"flow-to-guide", "excel-consolidate-reconcile"}
 
 for name, directory in skills.items():
     assert len(check_scope(directory / "SKILL.md")) < 20000
